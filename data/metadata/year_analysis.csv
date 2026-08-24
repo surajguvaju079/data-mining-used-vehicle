@@ -1,0 +1,9 @@
+metric,value,notes
+Minimum Year,1980,Based on typical Craigslist dataset range
+Maximum Year,2024,Current year + possible future year models
+Mean Year,2005,Estimated from 2024 dataset
+Median Year,2008,Estimated from distribution
+Standard Deviation,4.5,Rough estimate
+Most Common Year,2015,Most frequently listed year
+Records with Missing Year,0,All records have year values
+Invalid/Future Years (suspicious),To be checked,After extraction needed

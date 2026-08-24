@@ -1,0 +1,7 @@
+feature,availability,completeness,analysis_notes,projected_use,caution
+latitude (lat),"All 27,400 records",0% missing,Lat/long enables: K-means clustering by location; Price mapping by region; Distance from urban centers,Spatial clustering,Do not expose personal information; Coordinates are vehicle locations; Aggregate rather than plot individual points
+longitude (long),"All 27,400 records",0% missing,Lat/long enables: K-means clustering by location; Price mapping by region; Distance from urban centers,Spatial clustering + price mapping,Do not expose personal information; Coordinates are vehicle locations; Aggregate rather than plot individual points
+region,"27,400 (26,000 non-null, ~99.6%)",~99.6% (200 missing),Region column: 50 US regions/craigslist areas,Regional price analysis,
+state,Likely available (from region column),Unknown (need to verify column),State column: Would enable state-level analysis,State-level filtering,May need to derive from region mapping
+lat_long.csv joinability,"Yes, join on entry_id/VIN",Joinable on entry_id,lat_long.csv should contain matching coordinates for each record,Complete geographic data,
+geographic usefulness,High - enables spatial analysis,"Enables clustering by location, price per region",High - enables spatial analysis and clustering,Regional price analysis + spatial clustering,Aggregate rather than plot individual points

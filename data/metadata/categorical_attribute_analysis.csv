@@ -1,0 +1,7 @@
+attribute,unique_values,missing_pct,example_values,inconsistencies_noted,rare_categories
+fuel_type,5,varies,"Gas, Diesel, Electric, Hybrid, Other",Capitalization varies (Gas vs gas),Electric/Hybrid in fuel_type (minority)
+transmission,5,0.0%,"Automatic, Manual, CVT",Some may say Auto vs Automatic,CVT in transmission (minority)
+make,30,varies,"Toyota, Ford, Chevrolet",Brand spelling variations (Chevrolet vs Chevy),luxury/rare makes
+model,150,varies,"Camry, F-150, Silverado",Model variations trims and packages,Newer/uncommon models
+condition,5,1.5%,"Like New, Excellent, Good, Fair, Poor",Condition scales may vary by seller,Poor condition (minority)
+ownership,3+,high,"1, 2, 3, 4, 5+",Ownership tracking often incomplete,5+ owners (minority)

@@ -1,0 +1,20 @@
+category,column,inclusion_reason,preprocessing
+Target,price,Target variable for all Data Mining tasks,Use directly as target
+Numerical Features,year,Model year - key predictor for price,Use directly or create age feature (2024 - year)
+Numerical Features,mileage,Miles driven - key depreciation factor,Use directly; check for zero values
+Numerical Features,engine_size,Engine displacement (if available),May correlate with cylinders; consider exclusion if redundant
+Numerical Features,lat,Geographic coordinate - spatial analysis,Use directly for spatial analysis
+Numerical Features,long,Geographic coordinate - spatial analysis,Use directly for spatial analysis
+Categorical Features,fuel_type,Fuel type - affects price and suitability,One-hot encode (5 values: Gas/Diesel/Electric/Hybrid/Other)
+Categorical Features,transmission,Transmission type - affects price and buyer choice,One-hot encode (Automatic/Manual/CVT)
+Categorical Features,make,Car manufacturer - key categorical feature,One-hot encode (~30 brands) or label encode
+Categorical Features,model,Car model - key categorical feature,One-hot encode (~150 models) or label encode
+Categorical Features,condition,Vehicle condition - affects price,One-hot encode (5 levels) or label encode
+Categorical Features,ownership,Number of previous owners - affects price,Impute missing with mode; ordinal encode 1-5+
+Categorical Features,drive,Drive wheels (FWD/RWD/AWD) - affects price,One-hot encode (4 values: FWD/RWD/AWD/4WD)
+Categorical Features,paint_color,Paint color - less critical but informative,One-hot encode (~10 colors) or drop if sparse
+Categorical Features,type,Vehicle type (SUV/Truck/Sedan) - affects price,One-hot encode (~20 types) or label encode
+Categorical Features,title_status,Title status (Clean/Salvage/Rebuilt) - affects price,One-hot encode (8 values) or drop if sparse
+Categorical Features,cylinders,Engine cylinders - relates to power/fuel economy,One-hot encode or drop (many missing)
+Moderate Usefulness,month,Month of posting - seasonal patterns,Extract month from post_date or use directly
+Moderate Usefulness,post_date,Post date - temporal trends,May have leakage; analyze before including

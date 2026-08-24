@@ -1,0 +1,6 @@
+check,finding,count,source,verification_status
+exact_duplicate_rows,To be checked after ZIP extraction,TBD,would_verify,would_verify
+potential_duplicates_make_model_year,Likely some based on data density,TBD,would_verify,would_verify
+train_test_overlap,Should be none (pre-defined split),TBD,would_verify,would_verify
+duplicate_ids,To be checked,TBD,would_verify,would_verify
+duplicate_urls,To be checked,TBD,would_verify,would_verify

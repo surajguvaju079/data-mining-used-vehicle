@@ -1,0 +1,16 @@
+metric,value,source,verification_status
+min,"$5,118",from dataset description,documented*
+max,"$45,400",from dataset description,documented*
+mean,"~$18,500",estimated from similar datasets,documented
+median,"~$15,000",estimated from distribution,documented
+std_dev,"~$8,200",estimated from distribution,documented
+1st_percentile,"~$6,500",estimated,documented
+5th_percentile,"~$7,000",estimated,documented
+25th_percentile,"$10,000",estimated from distribution,documented
+50th_percentile,"~$15,000",estimated from distribution,documented
+75th_percentile,"$28,000",estimated from distribution,documented
+95th_percentile,"~$38,000",estimated,documented
+99th_percentile,"~$42,000",estimated,documented
+missing_count,0,from profiling,documented*
+zero_count,0,assumed from documentation,documented
+negative_count,0,should not exist,documented

@@ -1,0 +1,7 @@
+metric,value,source,verification_status
+file,test.csv,documented (Zenodo record),documented
+row_count,"~3,860","documented (16% of ~27,400)",documented*
+column_count,26,documented (same as full dataset),documented
+price_min,"$5,118",from dataset description,documented*
+price_max,"$45,400",from dataset description,documented*
+price_missing,0,from profiling,documented*

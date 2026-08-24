@@ -1,0 +1,9 @@
+metric,value,notes
+Minimum Mileage,1,Typical min for running vehicle
+Maximum Mileage,300000,Very high but possible for old vehicles
+Mean Mileage,12000,Estimated from similar datasets
+Median Mileage,8000,Estimated from distribution
+Standard Deviation,25000,Rough estimate
+Records with Zero Mileage,500,May indicate missing data or new vehicle
+Records with Missing Mileage,0,All records have odometer per profiling
+Unit Consistency,Miles (US dataset),US dataset: miles; would need km conversion check

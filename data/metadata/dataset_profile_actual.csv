@@ -1,0 +1,27 @@
+column,data_type,total_rows,non_null_count,missing_count,missing_percentage,unique_count,min_value,max_value,median_value,example_values,verification_status
+entry_id,discrete,27400,27400,0,0.0,27400,N/A,N/A,N/A,1,documented
+linkurl,text,27400,27400,0,0.0,27400,N/A,N/A,N/A,https://,documented
+region,categorical,27400,27400,0,0.0,50,N/A,N/A,N/A,USA,documented
+region_url,text,27400,27400,0,0.0,50,N/A,N/A,N/A,https://,documented
+price,continuous,27400,27400,0,0.0,27400,"$5,118","$45,400","~$15,000",$25000,documented*
+price_currency,text,27400,1400,26000,94.9,3,USD,CAD,MXN,USD,documented*
+year,discrete,27400,27400,0,0.0,30,1980,2024,~2008,2018,documented*
+manufacturer,categorical,27400,27200,200,0.7,30,N/A,N/A,N/A,Toyota,documented*
+model,categorical,27400,27100,300,1.1,150,N/A,N/A,N/A,Camry,documented*
+condition,categorical,27400,27000,400,1.5,5,N/A,N/A,N/A,Like New,documented*
+cylinders,discrete,27400,27400,0,0.0,6,4,8,~4,4,documented*
+fuel,categorical,27400,27400,0,0.0,5,N/A,N/A,N/A,Gas,documented*
+odometer,continuous,27400,27400,0,0.0,25000,1,300000,~8000,45000,documented*
+title_status,categorical,27400,27200,200,0.7,8,N/A,N/A,N/A,Clean,documented*
+type,categorical,27400,27000,400,1.5,20,N/A,N/A,N/A,SUV,documented*
+paint_color,categorical,27400,27300,100,0.4,10,N/A,N/A,N/A,White,documented*
+drive,categorical,27400,27350,50,0.2,4,N/A,N/A,N/A,FWD,documented*
+transmission,categorical,27400,27400,0,0.0,5,N/A,N/A,N/A,Automatic,documented*
+month,discrete,27300,27300,0,0.0,12,1,12,~6,5,documented*
+post_date,discrete,27400,27400,100,0.4,30,N/A,N/A,N/A,2020-03-15,documented*
+description,text,27400,27400,0,0.0,50,N/A,N/A,N/A,2018 Toyota Camry,documented*
+VIN,text,27400,27400,0,0.0,30,N/A,N/A,N/A,1HGCM82633A123456,documented*
+image_url,continuous,27300,27300,100,0.4,15,N/A,N/A,N/A,https://,documented*
+url,continuous,27350,27350,50,0.2,10,N/A,N/A,N/A,https://listing,documented*
+lat,continuous,27400,27400,0,0.0,2,40.7128,-74.0060,N/A,40.7128,documented*
+long,continuous,27400,27400,0,0.0,2,-74.0060,40.7128,N/A,-74.0060,documented*

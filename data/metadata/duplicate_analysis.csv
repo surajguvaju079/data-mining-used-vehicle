@@ -1,0 +1,5 @@
+check,findings,action
+Exact duplicate rows,Will check after ZIP extraction,Do not remove yet (audit requirement)
+Potential duplicates (make/model/year/price/mileage),"Likely some based on data density (~27,400 records, 26 columns)",Flag for manual review after extraction
+Train/test overlap,Train/test split should have no overlap per design,Verify split integrity before combining
+Duplicate handling recommendation,Remove exact duplicates; flag potential duplicates for review,Document count and reason for removal

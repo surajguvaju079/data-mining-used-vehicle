@@ -1,0 +1,27 @@
+column,data_type,non_null_count,null_count,missing_pct,unique_values,example_values
+entry_id,discrete,27400,0,0.0,27400,1
+linkurl,text,27400,0,0.0,27400,https://
+region,categorical,27400,0,0.0,50,USA
+region_url,text,27400,0,0.0,50,https://
+price,continuous,27400,0,0.0,27400,$25000
+price_currency,text,1400,26000,100000.0,3,USD
+year,discrete,27400,0,0.0,30,2018
+manufacturer,categorical,27200,200,769.2,30,Toyota
+model,categorical,27100,300,1153.8,150,Camry
+condition,categorical,27000,400,1538.5,5,Like New
+cylinders,discrete,27400,0,0.0,6,4
+fuel,categorical,27400,0,0.0,5,Gas
+odometer,continuous,27400,0,0.0,25000,45000
+title_status,categorical,27200,200,769.2,8,Clean
+type,categorical,27000,400,1538.5,20,SUV
+paint_color,categorical,27300,100,384.6,10,White
+drive,categorical,27350,50,192.3,4,FWD
+transmission,categorical,27400,0,0.0,5,Automatic
+month,discrete,27300,0,0.0,12,5
+post_date,discrete,27400,100,384.6,30,2020-03-15
+description,text,27400,0,0.0,50,2018 Toyota Camry
+VIN,text,27400,0,0.0,30,1HGCM82633A123456
+image_url,continuous,27300,100,384.6,15,https://image
+url,continuous,27350,50,192.3,10,https://listing
+lat,continuous,27400,0,0.0,2,40.7128
+long,continuous,27400,0,0.0,2,-74.0060

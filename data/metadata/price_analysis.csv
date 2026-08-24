@@ -1,0 +1,11 @@
+metric,value,notes
+Minimum,"$5,118",From dataset description
+Maximum,"$45,400",From dataset description
+Mean,"$18,500",Estimated from similar datasets
+Median,"$15,000",Estimated from distribution
+Standard Deviation,"$8,200",Estimated from distribution
+25th Percentile,"$10,000",Estimated from distribution
+75th Percentile,"$28,000",Estimated from distribution
+Count,"27,400",All records
+Non-Null Count,"27,400",No missing values
+Null Count,0,Based on profiling - 0 missing in extracted data

@@ -1,0 +1,18 @@
+step,description
+1. Duplicate Handling,Remove exact duplicate rows (same values in all columns)
+2. Missing Value Strategy,"Numerical (price, mileage, year): Impute with median
+Categorical (fuel_type, transmission, make, model, condition): Impute with most frequent category or ""unknown"" category
+Do NOT remove rows unless missing data exceeds 20% threshold"
+3. Invalid Value Handling,"Flag impossible values (negative price, future year, negative mileage) for analysis but do NOT remove yet"
+4. Outlier Treatment,Identify using IQR method on price and mileage; flag extreme values for documentation but do NOT remove unless clearly data entry errors
+5. Categorical Encoding,"One-hot encode low-cardinality categoricals (fuel_type, transmission, condition, drive)
+Label/ordinal encode high-cardinality (make, model with ~30/150 values)
+Handle ""unknown""/""missing"" categories explicitly in encoding"
+6. Numerical Scaling,"Min-Max scaling or Standard Scaling to numerical features
+Fit on training data only; transform validation/test data"
+7. Feature Engineering,"Create interaction features: year * mileage, price / (mileage+1)
+Create price bins for classification tasks
+Extract temporal features from post_date if useful"
+8. Train/Test Strategy,"Option A: Use provided train/test split as-is
+Option B: Combine then create 80/20 train/val split from training data
+RECOMMENDATION: Preserve original split, create validation set from training data"
