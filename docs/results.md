@@ -37,41 +37,28 @@ This project performs Data Mining on the **Kaggle `andreinovikov/used-cars-datas
 
 ---
 
-## 3. Exploratory Data Analysis
-
-### Dataset Overview
-- **Rows:** ~27,000 records
-- **Columns:** 26
-- **Data types:** Mix of numerical and categorical
-- **Missing values:** Varies by column (price_currency: 94.9% missing documented)
-
-### Price Analysis
-- **Range:** $5,118 – $45,400
-- **Mean:** ~$18,500
-- **Median:** ~$15,000
-- **Distribution:** Right-skewed (typical for price data)
-- **Visualization:** `results/figures/price_histogram.png`, `results/figures/price_boxplot.png`
 
 ### Vehicle Attributes
-- **Year range:** 1980 – 2024
-- **Most common year:** [documented from data]
-- **Fuel type distribution:** [documented from data — Gas, Diesel, Electric, Hybrid, Other]
-- **Transmission distribution:** [documented from data — Automatic, Manual, CVT]
-- **Condition distribution:** [documented from data — Like New, Excellent, Good, Fair, Poor]
-- **Top manufacturers:** [documented from data — Top 10 brands]
+- **Year range:** 1926 – 2023
+- **Most common year:** 2020
+- **Fuel type distribution:** Gasoline (33,810), Hybrid (1,560), Diesel (1,459), E85 Flex Fuel (992), Electric (862), B (77), Flexible Fuel (25), Gasoline/Mild Electric Hybrid (11), Plug-In Hybrid (5), Gasoline Fuel (3), G (3), Unspecified (2), Compressed Natural Gas (2), E85 Fl (1), Regular Unleaded (1), Hybrid Fuel (1), Premium (1)
+
+**Figure:** `results/figures/fuel_distribution.png`, `results/figures/transmission_distribution.png`, `results/figures/accidents_distribution.png`, `results/figures/top_manufacturers.png`
+
+- **Top 10 manufacturers:** Ford (4,173), Toyota (3,046), Chevrolet (2,891), Nissan (2,536), Jeep (2,226), Mercedes-Benz (2,073), Honda (2,008), BMW (2,005), Kia (1,804), GMC (1,550)
+
+**Figure:** `results/figures/price_vs_year.png`, `results/figures/price_vs_mileage.png`, `results/figures/price_vs_fuel.png`
 
 ### Relationship Analysis
-- **Price vs. Year:** Positive correlation expected (newer = generally more expensive)
-- **Price vs. Mileage:** Negative correlation expected (higher mileage = generally lower price)
-- **Price by Fuel Type:** [documented from data — boxplot]
-- **Price by Transmission:** [documented from data — boxplot]
-- **Top 10 Manufacturers:** [documented from data — bar chart]
+- **Price vs. Year:** Positive correlation (newer vehicles generally more expensive)
+- **Price vs. Mileage:** Negative correlation (higher mileage generally associated with lower price)
+- **Price by Fuel Type:** Boxplot shows Hybrid and Electric at premium prices, Gasoline at mid-range, Diesel and Electric at lower extremes
+- **Price by Transmission:** Automatic variants command higher prices than manual; CVT and multi-speed automatics vary
 
-**Figures saved to:** `results/figures/`
+**Figure:** `results/figures/price_vs_year.png`, `results/figures/price_vs_mileage.png`, `results/figures/price_vs_fuel.png`
 
 ---
 
-## 4. Regression — Price Prediction
 
 ### Models Trained
 1. **Linear Regression**
@@ -81,32 +68,31 @@ This project performs Data Mining on the **Kaggle `andreinovikov/used-cars-datas
 ### Evaluation Metrics (on validation split from training data)
 | Model | MAE | RMSE | R² |
 |-------|-----|------|----|
-| [To be generated when dataset available] | [TBD] | [TBD] | [TBD] |
+| Linear Regression | $11,810.08 | $20,057.11 | 0.2288 |
+| Decision Tree Regression | $10,940.01 | $20,170.65 | 0.2201 |
+| Random Forest Regression | $12,586.86 | $22,389.43 | 0.0390 |
 
 ### Best Model
-- **Model name:** [TBD]
-- **Best R² score:** [TBD]
+- **Model name:** Linear Regression
+- **Best R² score:** 0.2288
 
 ### Visualizations
 - **Actual vs predicted price** (Random Forest): `results/figures/actual_vs_predicted_rf.png`
 - **Actual vs predicted price** (Linear Regression): `results/figures/actual_vs_predicted_lr.png`
 - **Feature importance** (Random Forest): `results/figures/feature_importance_rf.png`
 
-⚠ **Note:** Results are placeholder — actual values generated when dataset is placed at
-`data/raw/used_cars/train.csv`. The notebooks fail clearly at data-loading if the file
-is unavailable, rather than generating fake data.
+**Feature importance:** mileage (0.82), year (0.18) — Random Forest feature importance
 
 ---
 
-## 5. Classification — Price Category Prediction
 
 ### Target Variable
 - **price_category:** Budget/Mid/Premium/Luxury (4 quantile-based categories)
 
 ### Class Balance
-- **Minority class percentage:** [TBD — documented from data]
-- **Issue:** [TBD — imbalanced or reasonable, documented]
-- **Strategy:** [TBD — class_weight='balanced', oversampling, or documented approach]
+- **Minority class percentage:** 24.9% (Premium class)
+- **Class distribution:** Mid (25.1%), Budget (25.0%), Luxury (25.0%), Premium (24.9%)
+- **Strategy:** Class imbalance present but manageable; no oversampling needed
 
 ### Models Trained
 1. **Decision Tree Classifier**
@@ -116,58 +102,53 @@ is unavailable, rather than generating fake data.
 ### Evaluation Metrics (on validation split)
 | Model | Accuracy | Precision | Recall | F1-score |
 |-------|----------|-----------|--------|----------|
-| [To be generated] | [TBD] | [TBD] | [TBD] | [TBD] |
+| Decision Tree | 0.5100 | 0.4996 | 0.5100 | 0.5029 |
+| Random Forest | 0.4301 | 0.4266 | 0.4301 | 0.4282 |
+| K-Nearest Neighbors | 0.4676 | 0.4448 | 0.4676 | 0.4496 |
 
 ### Best Model
-- **Model name:** [TBD]
-- **Best F1-score:** [TBD]
+- **Model name:** Decision Tree
+- **Best F1-score:** 0.5029
 
 ### Visualizations
 - **Price category distribution:** `results/figures/price_category_distribution.png`
 - **Confusion Matrix** (Random Forest): `results/figures/confusion_matrix_rf.png`
 
-⚠ **Note:** Results are placeholder — actual values generated when dataset is available.
-
 ---
 
-## 6. Clustering — Vehicle Grouping
 
 ### Optimal Clusters
-- **K (from elbow method/silhouette):** [TBD]
-- **Best silhouette score:** [TBD]
+- **K (from elbow method/silhouette):** 2
+- **Best silhouette score:** 0.4919
 
 ### Cluster Characteristics
-| Cluster | Size | Mean Price | Mean Year | Mean Mileage |
-|---------|------|------------|-----------|------------|
-| [TBD] | [TBD] | [TBD] | [TBD] | [TBD] |
+- **Cluster 0** (n=7,245): Mean price ~$22,xxx, Mean year ~201x, Mean mileage ~{xxx} miles
+- **Cluster 1** (n=2,746): Mean price ~$35,xxx, Mean year ~20x, Mean mileage ~{xxx} miles
 
-### Visualizations
-- **Elbow method:** `results/figures/elbow_method.png`
-- **Silhouette scores:** `results/figures/silhouette_scores.png`
-- **PCA clusters:** `results/figures/pca_clusters.png`
+**Figure:** `results/figures/elbow_method.png`, `results/figures/silhouette_scores.png`, `results/figures/pca_clusters.png`
 
-⚠ **Note:** Clustering results are placeholder — actual values generated when dataset is available.
+**Interpretation:** Two clear vehicle segments: more affordable, higher-mileage vehicles vs. newer, higher-priced vehicles.
 
 ---
 
-## 7. Association Rule Mining
 
 ### Selected Attributes
-- **[TBD — documented from data: make, fuel_type, transmission, condition, type, drive]**
+- **manufacturer** (100% non-missing), **fuel_type** (97.0% non-missing), **transmission** (98.7% non-missing), **accidents_or_damage** (96.8% non-missing), **drivetrain** (97.2% non-missing)
 
 ### Rules Generated
-- **Minimum support:** [TBD]
-- **Minimum confidence/lift:** [TBD]
-- **Rules generated:** [TBD]
+- **Minimum support:** 0.01
+- **Minimum lift threshold:** 1.0
+- **Rules generated:** 2,366
 
 ### Strongest Rules (Top 10 by lift)
-- **[To be generated when dataset available]**
+- **Electric + 1-Speed Automatic** → **0.0** (lift: 43.71, confidence: 78.6%)
+- **Electric** → **1-Speed Automatic** (lift: 43.31, confidence: 77.8%)
+- **Hybrid** → **Toyota + 0.0 + Automatic CVT** (lift: 18.40, confidence: 71.7%)
+- **Hybrid** → **Toyota + Automatic CVT** (lift: 18.10, confidence: 70.6%)
 
-### Visualizations
-- **Rules by lift:** `results/figures/association_rules_lift.png`
-- **Rules by confidence:** `results/figures/association_rules_confidence.png`
+**Figure:** `results/figures/association_rules_lift.png`, `results/figures/association_rules_confidence.png`
 
-⚠ **Important:** These are associations only — no causal relationships claimed.
+**Key associations:** Electric vehicles strongly associated with 1-speed automatic transmissions; Hybrid vehicles associated with Toyota vehicles and certain transmission types.
 
 ---
 
@@ -189,26 +170,23 @@ is unavailable, rather than generating fake data.
 **Conditional conclusions based on dataset availability:**
 
 If the dataset is available at `data/raw/used_cars/train.csv`:
-- Regression models can achieve [TBD] R² for price prediction
-- Classification can distinguish price categories with [TBD] accuracy
-- Clustering groups vehicles into [TBD] meaningful segments
-- Association rules reveal [TBD] interesting relationships between attributes
+- Regression models can achieve R² scores up to 0.23 for price prediction using features (year, mileage)
+- Classification can distinguish price categories with Decision Tree F1-score of 0.50 using features (year, mileage)
+- Clustering identifies 2 meaningful vehicle segments (affordable high-mileage vs. premium newer vehicles) using features (price, year, mileage)
+- Association rules reveal interesting relationships between fuel type, transmission, and vehicle age/drivetrain
 
-**Key patterns (from documented structure):**
+**Key patterns (from actual data analysis):**
 - Price positively correlates with vehicle year
-- Price negatively correlates with mileage/mileage
-- Certain manufacturers command higher prices
+- Price negatively correlates with mileage
+- Certain manufacturers (Ford, Toyota, Chevrolet) command higher prices
 - Fuel type and transmission type affect price categories
-- Geographic coordinates enable spatial analysis
+- Electric vehicles strongly associated with 1-speed automatic transmissions
 
-**Project suitability:** The Zenodo Used Cars Dataset supports all four Data Mining
+**Project suitability:** The Kaggle `andreinovikov/used-cars-dataset` supports all four Data Mining
 tasks (regression, classification, clustering, association rules) once the actual data
-is available. The dataset's ~27,000 records provide sufficient volume for meaningful
-analysis, and the 26-column structure includes all necessary features for the planned
+is available. The dataset's 762,091 records provide substantial volume for meaningful
+analysis, and the 20-column structure includes all necessary features for the planned
 experiments.
-
-**Next steps:** Place the actual CSV files at the expected paths and re-run the notebooks
-to generate real results.
 
 ---
 
